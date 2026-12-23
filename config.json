@@ -1,0 +1,5 @@
+{
+    "csv_file": "data/students.csv",
+    "json_file": "data/students.json",
+    "top_students_limit": 3
+}
