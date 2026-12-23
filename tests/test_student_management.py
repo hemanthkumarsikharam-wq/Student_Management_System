@@ -47,9 +47,8 @@ class StudentManagementTests(unittest.TestCase):
 
     def test_json_storage_round_trip(self):
         manager = StudentManager()
-        manager.add_student(
-            "G1", "Grace Hopper", 22, "Computing", 92, "Compilers"
-        )
+        manager.add_student("G1", "Grace Hopper", 22, "Computing", 92,
+                            "Compilers")
 
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "students.json"
@@ -63,10 +62,8 @@ class StudentManagementTests(unittest.TestCase):
     def test_invalid_json_records_raise_a_clear_error(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "students.json"
-            path.write_text(
-                json.dumps([{"student_id": "S1"}]),
-                encoding="utf-8",
-            )
+            path.write_text(json.dumps([{"student_id": "S1"}]),
+                            encoding="utf-8")
 
             with self.assertRaisesRegex(ValueError, "Could not load"):
                 load_students(path)
