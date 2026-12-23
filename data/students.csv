@@ -1,0 +1,6 @@
+type,student_id,name,age,course,marks,research_topic
+GraduateStudent,001,Hemanth,19,Python Full Stack,99.0,Python
+GraduateStudent,002,Satya,18,Java Full Stack,99.0,Java DataTypes
+GraduateStudent,003,Hemsatya,19,AI,99.9,AI
+GraduateStudent,004,Satya Komali,18,Full Stack,99.0,Full stack
+GraduateStudent,005,Hemanth Kumar,19,C++ & C,90.0,Tools & DataTyapes
