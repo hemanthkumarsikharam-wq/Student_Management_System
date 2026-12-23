@@ -4,8 +4,9 @@ import json
 from pathlib import Path
 
 from .manager import StudentManager
+from .exceptions import StudentManagementError
 
-DEFAULT_FILE = Path("data/students.json")
+DEFAULT_FILE = Path(__file__).resolve().parent.parent / "student.json"
 
 
 def save_students(manager, file_path=DEFAULT_FILE):
@@ -37,7 +38,8 @@ def load_students(file_path=DEFAULT_FILE):
 
         return StudentManager.from_list(records)
 
-    except (json.JSONDecodeError, OSError) as exc:
+    except (json.JSONDecodeError, OSError, StudentManagementError,
+            ValueError, KeyError, TypeError, AttributeError) as exc:
         raise ValueError(
             f"Could not load student data: {exc}"
         ) from exc

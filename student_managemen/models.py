@@ -10,6 +10,17 @@ class Person(ABC):
         self.name = name
         self.age = age
 
+    @property
+    def name(self):
+        return self._name
+
+    @name.setter
+    def name(self, value):
+        if not isinstance(value, str) or not value.strip():
+            raise ValidationError("Name cannot be empty.")
+
+        self._name = value.strip()
+
     @abstractmethod
     def get_role(self):
         pass
@@ -23,6 +34,17 @@ class Student(Person):
         self.student_id = student_id
         self.course = course
         self.marks = marks
+
+    @property
+    def course(self):
+        return self._course
+
+    @course.setter
+    def course(self, value):
+        if not isinstance(value, str) or not value.strip():
+            raise ValidationError("Course cannot be empty.")
+
+        self._course = value.strip()
 
     @property
     def student_id(self):
@@ -129,6 +151,17 @@ class GraduateStudent(Student):
         )
 
         self.research_topic = research_topic
+
+    @property
+    def research_topic(self):
+        return self._research_topic
+
+    @research_topic.setter
+    def research_topic(self, value):
+        if not isinstance(value, str) or not value.strip():
+            raise ValidationError("Research topic cannot be empty.")
+
+        self._research_topic = value.strip()
 
     def get_role(self):
         return "Graduate Student"

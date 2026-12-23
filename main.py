@@ -56,7 +56,7 @@ def main():
                     print("No student records found.")
                 else:
                     for student in manager:
-                        print(student)
+                        print(f"{student.get_role()}: {student}")
 
             elif choice == "3":
 
@@ -66,7 +66,7 @@ def main():
 
                 if results:
                     for student in results:
-                        print(student)
+                        print(f"{student.get_role()}: {student}")
                 else:
                     print("No matching students found.")
 
@@ -96,7 +96,7 @@ def main():
                     print("No student records found.")
                 else:
                     for student in students:
-                        print(student)
+                        print(f"{student.get_role()}: {student}")
 
             elif choice == "7":
 
@@ -109,7 +109,7 @@ def main():
             else:
                 print("Invalid Choice! Try Again.")
 
-        except (ValueError, StudentManagementError) as error:
+        except (ValueError, StudentManagementError, OSError) as error:
             print("Error:", error)
 
         except KeyboardInterrupt:

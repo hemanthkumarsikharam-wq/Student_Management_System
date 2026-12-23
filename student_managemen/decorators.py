@@ -2,6 +2,7 @@
 
 from functools import wraps
 from datetime import datetime
+from inspect import signature
 
 
 def log_action(function):
@@ -21,16 +22,18 @@ def log_action(function):
 
 def require_non_empty(function):
     @wraps(function)
-    def wrapper(self, student_id, name, age, course, marks,
-                *args, **kwargs):
+    def wrapper(self, *args, **kwargs):
+        bound_arguments = signature(function).bind(
+            self, *args, **kwargs
+        )
+        values = bound_arguments.arguments
 
-        if not all(str(value).strip()
-                   for value in (student_id, name, course)):
+        if any(
+            values[field] is None or not str(values[field]).strip()
+            for field in ("student_id", "name", "course")
+        ):
             raise ValueError("Fields cannot be empty.")
 
-        return function(
-            self, student_id, name, age, course,
-            marks, *args, **kwargs
-        )
+        return function(self, *args, **kwargs)
 
     return wrapper
