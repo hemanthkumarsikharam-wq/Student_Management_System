@@ -1,5 +1,0 @@
-type,student_id,name,age,course,marks,research_topic
-GraduateStudent,001,Hemanth,19,Python,99.0,Python DataTypes
-GraduateStudent,002,Satya,18,Java,99.0,Java DataTypes
-GraduateStudent,003,Hemsatya,19,AI,99.9,AI
-
