@@ -102,13 +102,10 @@ def main():
 
                 save_students(manager)
 
-                print("Data Saved Successfully!")
-                print("Thank You!")
+                print("Data saved successfully!")
+                print("Thank you!")
+
                 break
-
-            else:
-                print("Invalid Choice! Try Again.")
-
         except (ValueError, StudentManagementError, OSError) as error:
             print("Error:", error)
 

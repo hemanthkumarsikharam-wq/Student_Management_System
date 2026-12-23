@@ -1,45 +1,90 @@
-"""JSON file storage."""
+
+"""JSON and CSV file storage."""
 
 import json
+import csv
 from pathlib import Path
 
 from .manager import StudentManager
-from .exceptions import StudentManagementError
-
-DEFAULT_FILE = Path(__file__).resolve().parent.parent / "student.json"
 
 
-def save_students(manager, file_path=DEFAULT_FILE):
+DATA_DIR = Path("data")
+JSON_FILE = DATA_DIR / "students.json"
+CSV_FILE = DATA_DIR / "students.csv"
 
-    path = Path(file_path)
-    path.parent.mkdir(parents=True, exist_ok=True)
+CSV_FIELDS = [
+    "type",
+    "student_id",
+    "name",
+    "age",
+    "course",
+    "marks",
+    "research_topic"
+]
 
-    with path.open("w", encoding="utf-8") as file:
-        json.dump(
-            manager.to_list(),
+
+def save_students(manager, file_path=JSON_FILE):
+
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+    records = manager.to_list()
+
+    # Save records to JSON
+    with Path(file_path).open("w", encoding="utf-8") as file:
+        json.dump(records, file, indent=4)
+
+    # Save the same records to CSV
+    with CSV_FILE.open(
+        "w", newline="", encoding="utf-8"
+    ) as file:
+
+        writer = csv.DictWriter(
             file,
-            indent=4
+            fieldnames=CSV_FIELDS
         )
 
+        writer.writeheader()
 
-def load_students(file_path=DEFAULT_FILE):
+        for record in records:
+            writer.writerow({
+                "type": record.get("type", "Student"),
+                "student_id": record.get("student_id", ""),
+                "name": record.get("name", ""),
+                "age": record.get("age", ""),
+                "course": record.get("course", ""),
+                "marks": record.get("marks", ""),
+                "research_topic": record.get("research_topic", "")
+            })
+
+    print("Students saved successfully to JSON and CSV!")
+
+
+def load_students(file_path=JSON_FILE):
+
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
 
     path = Path(file_path)
 
     if not path.exists():
-        return StudentManager()
+        manager = StudentManager()
+        save_students(manager, file_path)
+        return manager
 
     try:
         with path.open("r", encoding="utf-8") as file:
             records = json.load(file)
 
         if not isinstance(records, list):
-            raise ValueError("Student data must be a JSON list.")
+            raise ValueError("JSON data must contain a list.")
 
-        return StudentManager.from_list(records)
+        manager = StudentManager.from_list(records)
 
-    except (json.JSONDecodeError, OSError, StudentManagementError,
-            ValueError, KeyError, TypeError, AttributeError) as exc:
+        # Automatically create/update CSV from JSON records
+        save_students(manager, file_path)
+
+        return manager
+
+    except (json.JSONDecodeError, OSError) as error:
         raise ValueError(
-            f"Could not load student data: {exc}"
-        ) from exc
+            f"Unable to load student records: {error}"
+        ) from error
