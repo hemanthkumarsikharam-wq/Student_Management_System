@@ -1,0 +1,3 @@
+CREATE DATABASE Inventory_Management_System;
+USE Inventory_Management_System;
+SHOW DATABASES;
